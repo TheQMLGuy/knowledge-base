@@ -1,5 +1,6 @@
 ---
 import { actions } from './actions';
+import { url } from '../lib/url';
 ---
 <section class="stage">
   <!-- Placeholder avatar: a single eye that watches the cursor.
@@ -13,7 +14,7 @@ import { actions } from './actions';
 
   <nav class="actions" aria-label="What the avatar can do">
     {actions.map((a) => (
-      <a href={a.href} data-portal={a.href} data-line={a.line}>{a.label}</a>
+      <a href={url(a.href)} data-portal={url(a.href)} data-line={a.line}>{a.label}</a>
     ))}
   </nav>
 </section>
