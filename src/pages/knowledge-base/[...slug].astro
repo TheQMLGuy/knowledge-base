@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const entries = await getCollection('kb', (e) => !e.data.draft);
@@ -12,7 +13,7 @@ const meta = [entry.data.date.toISOString().slice(0, 10), ...entry.data.tags].jo
 ---
 <Base title={`${entry.data.title} · Knowledge Base`} description={entry.data.summary}>
   <article class="prose">
-    <a href="/knowledge-base">← Knowledge Base</a>
+    <a href={url('knowledge-base')}>← Knowledge Base</a>
     <h1>{entry.data.title}</h1>
     <p class="muted">{meta}</p>
     <Content />
